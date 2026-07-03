@@ -1,29 +1,46 @@
-<!doctype html>
-<html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login SILAP Master</title>
-  <link rel="stylesheet" href="{{ asset('assets/vendor/fonts/boxicons.css') }}">
-  <link rel="stylesheet" href="{{ asset('assets/vendor/css/rtl/core.css') }}">
-  <link rel="stylesheet" href="{{ asset('assets/vendor/css/rtl/theme-default.css') }}">
-</head>
-<body class="bg-light">
-  <div class="container-xxl d-flex align-items-center justify-content-center" style="min-height:100vh">
-    <div class="card" style="width:420px;max-width:100%">
-      <div class="card-body p-4">
-        <h4 class="mb-1">SILAP Master</h4>
-        <p class="text-muted mb-4">Masuk untuk mengelola biodata guru dan siswa.</p>
-        @if($errors->any())<div class="alert alert-danger">{{ $errors->first() }}</div>@endif
-        <form method="POST" action="{{ route('login.store') }}">
-          @csrf
-          <div class="mb-3"><label class="form-label">Email</label><input class="form-control" type="email" name="email" value="{{ old('email') }}" required autofocus></div>
-          <div class="mb-3"><label class="form-label">Password</label><input class="form-control" type="password" name="password" required></div>
-          <div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="remember" value="1" id="remember"><label class="form-check-label" for="remember">Ingat saya</label></div>
-          <button class="btn btn-primary w-100" type="submit">Login</button>
-        </form>
-      </div>
+@extends('auth.master')
+@section('content')
+<div class="card">
+  <div class="card-body">
+    <div class="app-brand justify-content-center mb-3">
+      <a href="#" class="app-brand-link gap-2">
+        <span class="app-brand-text demo text-uppercase fw-bolder">SILAP Master</span>
+      </a>
     </div>
+    <h4 class="mb-2">Data Master Guru dan Siswa</h4>
+    <p class="mb-4 text-muted">Masuk untuk mengelola biodata dan lifecycle master.</p>
+
+    @if($errors->any())
+      <div class="alert alert-danger">{{ $errors->first() }}</div>
+    @endif
+
+    <form class="mb-3" action="{{ route('login.store') }}" method="POST">
+      @csrf
+      <div class="mb-3">
+        <label class="form-label" for="email">Email</label>
+        <input type="email" class="form-control" id="email" name="email"
+          placeholder="admin@silap-master.local" value="{{ old('email') }}" autofocus required />
+      </div>
+      <div class="mb-3 form-password-toggle">
+        <div class="d-flex justify-content-between">
+          <label class="form-label" for="password">Password</label>
+        </div>
+        <div class="input-group input-group-merge">
+          <input type="password" id="password" class="form-control" name="password"
+            placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;" required />
+          <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
+        </div>
+      </div>
+      <div class="mb-3">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="remember" id="remember">
+          <label class="form-check-label" for="remember">Remember me</label>
+        </div>
+      </div>
+      <div class="mb-3">
+        <button class="btn btn-primary d-grid w-100" type="submit">Masuk</button>
+      </div>
+    </form>
   </div>
-</body>
-</html>
+</div>
+@endsection
